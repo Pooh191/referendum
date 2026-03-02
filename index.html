@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ลงมติรับระเบียบชมรมลูกเสือกองเกียรติยศโรงเรียนสุรวิทยาคาร</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="align-items-center justify-content-center pt-4 pb-4">
+
+    <div class="container py-4 my-auto">
+        <div class="row w-100 justify-content-center m-0">
+            <div class="col-md-9 col-lg-7 col-xl-5">
+
+                <div class="minimal-card">
+                    <!-- Header -->
+                    <div class="minimal-card-header">
+                        <div class="school-logo">
+                            <i class="bi bi-fingerprint"></i>
+                        </div>
+                        <h2 class="title-text">ระบบลงคะแนนลับ</h2>
+                        <div class="subtitle-text">ระเบียบชมรมลูกเสือกองเกียรติยศ<br>โรงเรียนสุรวิทยาคาร</div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- Progress Bar Line -->
+                    <div class="cooldown-track">
+                        <div id="cooldownProgressBar"></div>
+                    </div>
+
+                    <div class="card-body px-4 py-5 px-sm-5 text-center">
+
+                        <div class="mb-5">
+                            <span class="badge-minimal">
+                                <i class="bi bi-shield-check text-success"></i> ข้อมูลของคุณถูกปิดบัง
+                            </span>
+                        </div>
+
+                        <!-- Vote Options (Using .btn-vote for app.js) -->
+                        <div class="d-flex flex-column gap-3" id="votingButtons">
+
+                            <!-- ปุ่มเห็นชอบ Minimal -->
+                            <button class="btn-vote btn-approve" data-vote="Approve">
+                                <i class="bi bi-check-circle"></i>
+                                เห็นชอบ
+                            </button>
+
+                            <!-- ปุ่มไม่เห็นชอบ Minimal -->
+                            <button class="btn-vote btn-disapprove" data-vote="Disapprove">
+                                <i class="bi bi-x-circle"></i>
+                                ไม่เห็นชอบ
+                            </button>
+
+                            <!-- ปุ่มงดออกเสียง Minimal -->
+                            <button class="btn-vote btn-abstain" data-vote="Abstain">
+                                <i class="bi bi-dash-circle"></i>
+                                งดออกเสียง
+                            </button>
+                        </div>
+
+                        <!-- Cooldown Message -->
+                        <div id="cooldownMessage"
+                            class="mt-4 p-3 alert-minimal d-none d-flex align-items-center justify-content-center">
+                            <div class="spinner-border spinner-border-sm me-3" role="status"></div>
+                            <span>ระบบจะพร้อมใช้งานใน <strong id="cooldownSeconds" class="ms-1 fs-5"
+                                    style="color:var(--text-primary);">5</strong> วินาที</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="text-center mt-4">
+                    <a href="admin.html" class="link-minimal">
+                        <i class="bi bi-gear me-1"></i> ส่วนสำหรับผู้ดูแลระบบ
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Firebase JS SDK -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
